@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(to bottom right, #ff4d6d, #ffc2d1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+/* ===== CARD FULL SCREEN ===== */
+.card {
+    width: 100vw;
+    height: 100vh;
+    padding: 3vh 3vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: rgba(255,240,245,0.85); /* semi-transparent so gradient visible */
+    box-sizing: border-box;
+}
+
+/* ===== TEXT ===== */
+h1 { color: #d6336c; font-size: 6vw; margin: 1vh 0; }
+h2 { color: #b5179e; font-size: 4vw; margin: 1vh 0; }
+p  { font-size: 2.5vw; color: #444; margin: 1vh 0; }
+
+/* ===== IMAGE ===== */
+.love-img {
+    width: 25vw;
+    height: 25vw;
+    max-width: 300px;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 2vh 0;
+    border: 5px solid #ff4d6d;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+.love-img:hover { transform: scale(1.08); }
+
+/* ===== BUTTONS ===== */
+.buttons {
+    margin-top: 2vh;
+    display: flex;
+    justify-content: space-around;
+    width: 60%;
+}
+button {
+    width: 20vw;
+    min-width: 120px;
+    padding: 1.5vh 0;
+    font-size: 1.8vw;
+    min-font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+#yesBtn { background-color: #ff4d6d; color: white; }
+#yesBtn:hover { background-color: #e63950; }
+#noBtn { background-color: #adb5bd; color: white; position: relative; }
+
+/* ===== HEARTS ===== */
+.heart {
+    position: fixed;
+    animation: fall 4s linear infinite;
+    z-index: 1;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* ===== CONFETTI ===== */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #ff4d6d;
+    top: 0;
+    animation: confettiFall 2s linear forwards;
+    opacity: 0.8;
+    z-index: 999;
+    border-radius: 50%;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== VIDEO ===== */
+#danceVideo {
+    display: none;
+    margin-top: 2vh;
+    width: 40vw;
+    max-width: 500px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: popIn 0.6s forwards;
+}
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== CUSTOM MODAL ===== */
+#okModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff0f5;
+    padding: 3vh 3vw;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1000;
+    text-align: center;
+}
+#okModal button {
+    padding: 1vh 3vw;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 1.5vw;
+    min-font-size: 16px;
+    cursor: pointer;
+    margin-top: 1vh;
+}
+
+/* ===== RESPONSIVE ===== */
+@media only screen and (max-width: 414px) {
+    h1 { font-size: 8vw; }
+    h2 { font-size: 6vw; }
+    p  { font-size: 4vw; }
+    button { width: 35vw; font-size: 4vw; padding: 2vw 0; }
+    .love-img { width: 35vw; height: 35vw; }
+    #danceVideo { width: 70vw; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <h2>Magee <span style="color:#ff4d6d;">wasthuwee</span> 🌸</h2>
+    <img src="hirushi.png" alt="Hirushi" class="love-img">
+    <p>With all my heart 💕</p>
+    <p><strong>oya mata godak adarei neda?</strong> 💌</p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😜</button>
+    </div>
+
+    <video id="danceVideo" loop>
+        <source src="dance.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<!-- CUSTOM MODAL -->
+<div id="okModal">
+    <p>මාත් ඔයාට ගොඩාක් ආදරෙයි!💗🥹 Ummaaa 😎.Ok දෙන්න 😒</p>
+    <button id="okBtn">OK 😘</button>
+</div>
+
+<!-- AUDIO -->
+<audio id="valentineAudio" src="sinduwa.mp3"></audio>
+
+<script>
+// Yes button click
+const yesBtn = document.getElementById("yesBtn");
+yesBtn.addEventListener("click", () => {
+    const audio = document.getElementById("valentineAudio");
+    let playCount = 0;
+    audio.currentTime = 0;
+    audio.play();
+    audio.onended = () => {
+        playCount++;
+        if (playCount < 10) {
+            audio.currentTime = 0;
+            audio.play();
+        }
+    };
+
+    // confetti
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 80%, 60%)`;
+        confetti.style.width = Math.random() * 10 + 5 + "px";
+        confetti.style.height = confetti.style.width;
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 2500);
+    }
+
+    // show modal
+    const modal = document.getElementById("okModal");
+    modal.style.display = "block";
+});
+
+// OK button click → play video
+const okBtn = document.getElementById("okBtn");
+okBtn.addEventListener("click", () => {
+    const modal = document.getElementById("okModal");
+    modal.style.display = "none";
+    const video = document.getElementById("danceVideo");
+    video.style.display = "block";
+    video.play();
+});
+
+// No button runaway
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter", () => {
+    const moveX = Math.random() * 120 - 60;
+    const moveY = Math.random() * 80 - 40;
+    noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+});
+
+// floating hearts
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}, 300);
+</script>
+
+</body>
+</html>
